@@ -30,12 +30,12 @@ func (d *Y18D02) GetInput(year, day int) string {
 
 func (d *Y18D02) Part1(year, day int) string {
 	start := time.Now()
-	return fmt.Sprintf("Year=%d Day=%02d Part 1: %d (%v)", year, day, y18d02(d.GetInput(year, day), 1), time.Since(start))
+	return fmt.Sprintf("Year=%d Day=%02d Part 1: %s (%v)", year, day, y18d02(d.GetInput(year, day), 1), time.Since(start))
 }
 
 func (d *Y18D02) Part2(year, day int) string {
-	log.Printf("%d, %02d: not yet implemented.", year, day)
-	return ""
+	start := time.Now()
+	return fmt.Sprintf("Year=%d Day=%02d Part 2: %s (%v)", year, day, y18d02(d.GetInput(year, day), 2), time.Since(start))
 }
 
 type Y18D03 struct{}
