@@ -13,7 +13,7 @@ import (
 // abcdee contains two e.
 // ababab contains three a and three b, but it only counts once.
 
-var y18d02TestInputs = []string{
+var y18d02TestInputs1 = []string{
 	"abcdef",
 	"bababc",
 	"abbcde",
@@ -21,6 +21,16 @@ var y18d02TestInputs = []string{
 	"aabcdd",
 	"abcdee",
 	"ababab",
+}
+
+var y18d02TestInputs2 = []string{
+	"abcde",
+	"fghij",
+	"klmno",
+	"pqrst",
+	"fguij",
+	"axcye",
+	"wvxyz",
 }
 
 func Test_y18d02FindTwosAndThrees(t *testing.T) {
@@ -36,7 +46,7 @@ func Test_y18d02FindTwosAndThrees(t *testing.T) {
 		{
 			name: "w1p1",
 			args: args{
-				word: y18d02TestInputs[0],
+				word: y18d02TestInputs1[0],
 			},
 			wantTwos:   0,
 			wantThrees: 0,
@@ -44,7 +54,7 @@ func Test_y18d02FindTwosAndThrees(t *testing.T) {
 		{
 			name: "w2p1",
 			args: args{
-				word: y18d02TestInputs[1],
+				word: y18d02TestInputs1[1],
 			},
 			wantTwos:   1,
 			wantThrees: 1,
@@ -52,7 +62,7 @@ func Test_y18d02FindTwosAndThrees(t *testing.T) {
 		{
 			name: "w3p1",
 			args: args{
-				word: y18d02TestInputs[2],
+				word: y18d02TestInputs1[2],
 			},
 			wantTwos:   1,
 			wantThrees: 0,
@@ -60,7 +70,7 @@ func Test_y18d02FindTwosAndThrees(t *testing.T) {
 		{
 			name: "w4p1",
 			args: args{
-				word: y18d02TestInputs[3],
+				word: y18d02TestInputs1[3],
 			},
 			wantTwos:   0,
 			wantThrees: 1,
@@ -68,7 +78,7 @@ func Test_y18d02FindTwosAndThrees(t *testing.T) {
 		{
 			name: "w5p1",
 			args: args{
-				word: y18d02TestInputs[4],
+				word: y18d02TestInputs1[4],
 			},
 			wantTwos:   1,
 			wantThrees: 0,
@@ -76,7 +86,7 @@ func Test_y18d02FindTwosAndThrees(t *testing.T) {
 		{
 			name: "w6p1",
 			args: args{
-				word: y18d02TestInputs[5],
+				word: y18d02TestInputs1[5],
 			},
 			wantTwos:   1,
 			wantThrees: 0,
@@ -84,7 +94,7 @@ func Test_y18d02FindTwosAndThrees(t *testing.T) {
 		{
 			name: "w7p1",
 			args: args{
-				word: y18d02TestInputs[6],
+				word: y18d02TestInputs1[6],
 			},
 			wantTwos:   0,
 			wantThrees: 1,
@@ -104,7 +114,8 @@ func Test_y18d02FindTwosAndThrees(t *testing.T) {
 }
 
 func Test_y18d02(t *testing.T) {
-	input := strings.Join(y18d02TestInputs, "\n")
+	input1 := strings.Join(y18d02TestInputs1, "\n")
+	input2 := strings.Join(y18d02TestInputs2, "\n")
 	type args struct {
 		input string
 		part  int
@@ -112,15 +123,23 @@ func Test_y18d02(t *testing.T) {
 	tests := []struct {
 		name       string
 		args       args
-		wantAnswer int
+		wantAnswer string
 	}{
 		{
 			name: "p1",
 			args: args{
-				input: input,
+				input: input1,
 				part:  1,
 			},
-			wantAnswer: 12,
+			wantAnswer: "12",
+		},
+		{
+			name: "p2",
+			args: args{
+				input: input2,
+				part:  2,
+			},
+			wantAnswer: "fgij",
 		},
 	}
 	for _, tt := range tests {
